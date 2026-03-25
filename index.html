@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCLEX-Style Test Bank — Neuro & Burns</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root { min-height: 100vh; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f172a; color: #e2e8f0; }
+      :root {
+        --bg: #0f172a;
+        --bg-card: #1e293b;
+        --bg-option: #334155;
+        --bg-tag: #334155;
+        --border: #334155;
+        --border-option: #475569;
+        --text: #e2e8f0;
+        --text-dim: #94a3b8;
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-card: #ffffff;
+        --bg-option: #f8fafc;
+        --bg-tag: #f1f5f9;
+        --border: #e2e8f0;
+        --border-option: #e2e8f0;
+        --text: #1e293b;
+        --text-dim: #94a3b8;
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    const { useState, useMemo, useCallback } = React;
+
+
+const QUESTIONS = [
+  // ===== CNS / CEREBRAL BLOOD FLOW / CPP =====
+  {
+    id: 1,
+    topic: "CNS & Cerebral Perfusion",
+    type: "single",
+    stem: "A nurse is caring for a patient with a traumatic brain injury. The patient's MAP is 80 mm Hg and ICP is 22 mm Hg. What is the patient's cerebral perfusion pressure (CPP)?",
+    options: ["A. 102 mm Hg", "B. 58 mm Hg", "C. 62 mm Hg", "D. 48 mm Hg"],
+    correct: [1],
+    rationale: "CPP = MAP − ICP. Therefore, 80 − 22 = 58 mm Hg. Normal CPP should be >70 mm Hg, and CPP <30 mm Hg indicates irreversible ischemia.",
+    source: "Neuro Study Guide, p. 1 — Cerebral Perfusion Pressure"
+  },
+  {
+    id: 2,
+    topic: "CNS & Cerebral Perfusion",
+    type: "single",
+    stem: "A patient's blood pressure is 120/60 mm Hg with an ICP of 15 mm Hg. The nurse calculates the MAP and CPP. Which value represents the CPP?",
+    options: ["A. 65 mm Hg", "B. 80 mm Hg", "C. 105 mm Hg", "D. 45 mm Hg"],
+    correct: [0],
+    rationale: "MAP = SBP + 2(DBP) ÷ 3 = 120 + 2(60) ÷ 3 = 240 ÷ 3 = 80. CPP = MAP − ICP = 80 − 15 = 65 mm Hg.",
+    source: "Neuro Study Guide, p. 1 — CPP & MAP formulas"
+  },
+  {
+    id: 3,
+    topic: "CNS & Cerebral Perfusion",
+    type: "single",
+    stem: "A patient with a brain injury has a CPP of 28 mm Hg. The nurse recognizes this finding indicates:",
+    options: ["A. Normal cerebral perfusion", "B. Mildly decreased perfusion requiring monitoring", "C. Irreversible cerebral ischemia", "D. Need for increased ICP monitoring only"],
+    correct: [2],
+    rationale: "CPP <30 mm Hg indicates irreversible ischemia. This is an ominous finding that requires immediate intervention.",
+    source: "Neuro Study Guide, p. 1 — CPP < 30 mm Hg = irreversible ischemia"
+  },
+  {
+    id: 4,
+    topic: "CNS & Cerebral Perfusion",
+    type: "single",
+    stem: "A nurse is assessing a patient with a frontal lobe injury. Which findings does the nurse expect?",
+    options: [
+      "A. Difficulty comprehending discussions and memory loss",
+      "B. Changes in judgment, concentration, and abstract thought",
+      "C. Visual hallucinations and loss of vision",
+      "D. Loss of coordination, tremors, and gait changes"
+    ],
+    correct: [1],
+    rationale: "The frontal lobe controls judgment, concentration, abstract thought, and motor planning. Temporal lobe injuries cause comprehension/memory deficits; occipital lobe injuries cause visual changes; cerebellar injuries cause coordination problems.",
+    source: "Neuro Study Guide, p. 1 — CNS Region Table"
+  },
+
+  // ===== ICP / IICP =====
+  {
+    id: 5,
+    topic: "ICP & IICP",
+    type: "single",
+    stem: "A nurse is monitoring a patient's intracranial pressure. Which ICP reading requires treatment intervention?",
+    options: ["A. 10 mm Hg", "B. 14 mm Hg", "C. 18 mm Hg", "D. 22 mm Hg"],
+    correct: [3],
+    rationale: "Normal ICP is <15 mm Hg. Treatment is indicated when ICP is greater than 20 mm Hg. At 22 mm Hg, the patient requires intervention.",
+    source: "Neuro Study Guide, p. 2 — ICP Normal = < 15 mm Hg; Greater than 20 = tx indicated"
+  },
+  {
+    id: 6,
+    topic: "ICP & IICP",
+    type: "single",
+    stem: "According to the Monroe-Kellie Doctrine, the three components that must remain in balance within the closed skull are:",
+    options: [
+      "A. Brain tissue, cerebrospinal fluid, and blood",
+      "B. Gray matter, white matter, and cerebrospinal fluid",
+      "C. Arteries, veins, and capillaries",
+      "D. Neurons, glial cells, and interstitial fluid"
+    ],
+    correct: [0],
+    rationale: "The Monroe-Kellie Doctrine states that the three volumes within the cranium—brain, blood, and CSF—must remain relatively constant to maintain normal ICP. When one component increases, another must decrease to compensate.",
+    source: "Neuro Study Guide, p. 2 — Monroe Kellie Doctrine"
+  },
+  {
+    id: 7,
+    topic: "ICP & IICP",
+    type: "multi",
+    stem: "A nurse is planning care for a patient with increased intracranial pressure (IICP). Which factors influence ICP? (Select all that apply.)",
+    options: [
+      "A. Arterial pressure",
+      "B. CO₂ levels",
+      "C. Patient positioning",
+      "D. Hemoglobin level",
+      "E. Body temperature"
+    ],
+    correct: [0, 1, 2, 4],
+    rationale: "Factors influencing ICP include arterial pressure, venous pressure (affected by positioning), intraabdominal/intrathoracic pressure, posture, temperature, and blood gases (CO₂ is a vasodilator that increases blood flow to the brain, thereby increasing ICP). Hemoglobin level is not a direct factor.",
+    source: "Neuro Study Guide, p. 2 — Factors That Influence ICP"
+  },
+  {
+    id: 8,
+    topic: "ICP & IICP",
+    type: "single",
+    stem: "A patient with IICP suddenly develops hypertension with a widened pulse pressure, bradycardia, and irregular respirations. The nurse recognizes this triad as:",
+    options: ["A. Beck's triad", "B. Cushing's reflex", "C. Charcot's triad", "D. Virchow's triad"],
+    correct: [1],
+    rationale: "Cushing's reflex (also called Cushing's response) consists of hypertension (often with widened pulse pressure), bradycardia, and irregular respirations. It is a late sign of IICP and indicates impending herniation.",
+    source: "Neuro Study Guide, p. 11 — Cushing's reflex & response (fear: herniation)"
+  },
+  {
+    id: 9,
+    topic: "ICP & IICP",
+    type: "single",
+    stem: "The nurse recognizes that the earliest sign of increased intracranial pressure is:",
+    options: [
+      "A. Pupil dilation",
+      "B. Projectile vomiting",
+      "C. Change in level of consciousness",
+      "D. Cushing's reflex"
+    ],
+    correct: [2],
+    rationale: "A change in level of consciousness (LOC) is the earliest sign of IICP. Pupil changes, vomiting, and Cushing's reflex are later findings.",
+    source: "Neuro Study Guide, p. 11 — Change in LOC → early sign!!!"
+  },
+  {
+    id: 10,
+    topic: "ICP & IICP",
+    type: "single",
+    stem: "At which stage of IICP is herniation imminent?",
+    options: ["A. Stage 1", "B. Stage 2", "C. Stage 3", "D. Stage 4"],
+    correct: [3],
+    rationale: "Stage 1 = total compensation; Stage 2 = decreased compensation (risk for IICP); Stage 3 = failing compensation (clinical manifestations apparent); Stage 4 = herniation imminent → death.",
+    source: "Neuro Study Guide, p. 10 — Stages of IICP"
+  },
+
+  // ===== EVD MANAGEMENT =====
+  {
+    id: 11,
+    topic: "EVD Management",
+    type: "single",
+    stem: "A nurse is repositioning a patient with an external ventricular drain (EVD). Which action is most important before moving the patient?",
+    options: [
+      "A. Flush the tubing with sterile saline",
+      "B. Turn the stopcock OFF to drain",
+      "C. Raise the height of the drainage system",
+      "D. Clamp the EVD and remove it temporarily"
+    ],
+    correct: [1],
+    rationale: "Before repositioning a patient with an EVD, the nurse must turn the stopcock OFF to drain to prevent overdrainage or underdrainage of CSF, which could lead to herniation or inaccurate readings.",
+    source: "Neuro Study Guide, p. 12 — Turn stopcock OFF to drain when repositioning pt"
+  },
+  {
+    id: 12,
+    topic: "EVD Management",
+    type: "single",
+    stem: "The nurse is leveling an EVD transducer. The correct anatomical landmark for leveling is:",
+    options: [
+      "A. The phlebostatic axis at the 4th intercostal space",
+      "B. The top of the ear (tragus)",
+      "C. The bridge of the nose",
+      "D. The foramen magnum"
+    ],
+    correct: [1],
+    rationale: "The EVD transducer/stopcock should be leveled to the top of the ear (tragus), which approximates the level of the foramen of Monro.",
+    source: "Neuro Study Guide, p. 12 — Transducer/stopcock level: Lined up to top of the ear"
+  },
+  {
+    id: 13,
+    topic: "EVD Management",
+    type: "multi",
+    stem: "A nurse is monitoring a patient with an EVD. Which findings require immediate notification of the healthcare provider? (Select all that apply.)",
+    options: [
+      "A. CPP of 55 mm Hg",
+      "B. CSF that has become bloody",
+      "C. Clear, colorless CSF drainage of 10 mL/hr",
+      "D. ICP catheter has fallen out",
+      "E. No ICP waveform after troubleshooting"
+    ],
+    correct: [0, 1, 3, 4],
+    rationale: "Notify the HCP when: CPP <60 mm Hg (55 qualifies), CSF becomes bloody, catheter falls out (place sterile dressing), or no waveform after troubleshooting. Clear, colorless CSF drainage at 10 mL/hr may be within normal parameters.",
+    source: "Neuro Study Guide, p. 13 — When to Notify HCP"
+  },
+  {
+    id: 14,
+    topic: "EVD Management",
+    type: "multi",
+    stem: "Which patient positions should the nurse AVOID for a patient with elevated ICP? (Select all that apply.)",
+    options: [
+      "A. Head of bed at 30 degrees",
+      "B. Neck in flexion",
+      "C. Trendelenburg position",
+      "D. Knee and hip flexion",
+      "E. Head and neck in neutral alignment"
+    ],
+    correct: [1, 2, 3],
+    rationale: "Positions that increase ICP and should be avoided include: neck flexion/extension/misalignment, Trendelenburg, knee/hip flexion, and HOB flat. HOB at 15–30 degrees with head/neck neutral is the recommended position.",
+    source: "Neuro Study Guide, p. 12 — AVOID positions that contribute to increased ICP"
+  },
+
+  // ===== NEUROLOGIC ASSESSMENT =====
+  {
+    id: 15,
+    topic: "Neurologic Assessment",
+    type: "single",
+    stem: "A nurse uses the mnemonic SMASHED to recall common causes of LOC changes. Which conditions does this mnemonic represent?",
+    options: [
+      "A. Stroke, Myocardial infarction, Anemia, Shock, Hemorrhage, Edema, Diabetes",
+      "B. Sepsis, Meningitis, Alcohol, Seizures, Hyper/Hypo conditions, Electrolytes/Encephalopathy, Drugs",
+      "C. Syncope, Metabolic, Allergic, Spinal, Hypertension, Embolism, Dehydration",
+      "D. Sepsis, Malignancy, Acidosis, Seizures, Hypoxia, Electrolytes, DKA"
+    ],
+    correct: [1],
+    rationale: "SMASHED = Sepsis, Meningitis/Mental illness, Alcohol (includes withdrawal), Seizures/Stimulants, Hyper/Hypo conditions (sodium, hypercalcemia), Electrolytes/Encephalopathy, Drugs of any sort.",
+    source: "Neuro Study Guide, p. 3 — SMASHED mnemonic"
+  },
+  {
+    id: 16,
+    topic: "Neurologic Assessment",
+    type: "single",
+    stem: "During a neurological assessment, the nurse observes that a patient's pupils are exhibiting rhythmic, regular dilation and contraction. This finding is known as:",
+    options: ["A. Marcus Gunn pupil", "B. Hippus", "C. Anisocoria", "D. Mydriasis"],
+    correct: [1],
+    rationale: "Hippus refers to rhythmic, regular dilating and contracting of the pupil. It is usually indicative of a lesion in the midbrain. Marcus Gunn pupil involves dilation in response to light (absent normal response).",
+    source: "Neuro Study Guide, p. 3 — Hippus"
+  },
+
+  // ===== GLASGOW COMA SCALE =====
+  {
+    id: 17,
+    topic: "Glasgow Coma Scale",
+    type: "single",
+    stem: "A trauma patient has the following GCS findings: eyes open to pain, verbal response is incomprehensible sounds, and motor response shows flexion withdrawal from pain. What is this patient's GCS score?",
+    options: ["A. 7", "B. 8", "C. 9", "D. 10"],
+    correct: [1],
+    rationale: "Eye opening to pain = 2; Incomprehensible sounds = 2; Flexion withdrawal from pain = 4. Total = 2 + 2 + 4 = 8. This score falls in the severe range (≤8) and would indicate the need for intubation. GCS scoring: Eye (4 max), Verbal (5 max), Motor (6 max) = 15 max.",
+    source: "Neuro Study Guide, p. 13 — Glasgow Coma Scale"
+  },
+  {
+    id: 18,
+    topic: "Glasgow Coma Scale",
+    type: "single",
+    stem: "A patient has a GCS score of 7. The nurse's priority action is to:",
+    options: [
+      "A. Continue monitoring neurological status every 2 hours",
+      "B. Prepare for intubation",
+      "C. Administer IV mannitol",
+      "D. Obtain a STAT CT scan"
+    ],
+    correct: [1],
+    rationale: "A GCS score less than 8 indicates the need for intubation to protect the airway. This is a critical threshold that requires immediate action to secure the patient's airway.",
+    source: "Neuro Study Guide, p. 13 — LESS THAN 8 → INTUBATE!!!"
+  },
+  {
+    id: 19,
+    topic: "Glasgow Coma Scale",
+    type: "single",
+    stem: "When scoring the GCS on a patient who exhibits BOTH decorticate and decerebrate posturing, the nurse should record the motor score as:",
+    options: ["A. 1 (no response)", "B. 2 (decerebrate/extension)", "C. 3 (decorticate/flexion)", "D. 4 (withdrawal)"],
+    correct: [2],
+    rationale: "When both decorticate and decerebrate posturing are present, the nurse records the higher (better) score, which is 3 for abnormal flexion (decorticate).",
+    source: "Neuro Study Guide, p. 14 — If BOTH present, give the higher point (3)"
+  },
+
+  // ===== CRANIAL NERVES =====
+  {
+    id: 20,
+    topic: "Cranial Nerves",
+    type: "single",
+    stem: "A nurse is assessing a patient's gag and swallowing reflexes. Which cranial nerves are being evaluated?",
+    options: ["A. CN V and VII", "B. CN IX and X", "C. CN XI and XII", "D. CN VII and VIII"],
+    correct: [1],
+    rationale: "CN IX (glossopharyngeal) is tested by saying 'ah,' and CN X (vagus) controls the cough and gag reflex. These must be assessed carefully in patients with decreased LOC or brainstem lesions due to aspiration risk.",
+    source: "Neuro Study Guide, p. 5–6 — CN IX & X"
+  },
+  {
+    id: 21,
+    topic: "Cranial Nerves",
+    type: "single",
+    stem: "A patient exhibits disconjugate gaze. The nurse recognizes this indicates dysfunction of which cranial nerves?",
+    options: ["A. CN I, II", "B. CN II, V", "C. CN III, IV, VI", "D. CN VII, VIII"],
+    correct: [2],
+    rationale: "Cranial nerves III (oculomotor), IV (trochlear), and VI (abducens) control eye movements. If they do not work together, the result is disconjugate gaze—one eye does not track or follow the same as the other.",
+    source: "Neuro Study Guide, p. 5 — IF CN III, IV, VI DON'T WORK TOGETHER = DISCONJUGATE GAZE"
+  },
+
+  // ===== BRAIN DEATH =====
+  {
+    id: 22,
+    topic: "Brain Death",
+    type: "single",
+    stem: "During brain death testing, the Doll's Eyes test (oculocephalic reflex) is performed. A negative result is indicated by:",
+    options: [
+      "A. Eyes move in the opposite direction of head turning",
+      "B. Eyes remain stationary when the head is turned",
+      "C. Eyes deviate toward the affected side",
+      "D. Rapid nystagmus occurs"
+    ],
+    correct: [1],
+    rationale: "A negative Doll's Eyes test means the eyes remain stationary (fixed) when the head is turned, indicating the reflex is absent—consistent with brain death. A positive result (eyes move opposite to head turning) indicates an intact reflex.",
+    source: "Neuro Study Guide, p. 9 — Negative = eyes remain stationary"
+  },
+  {
+    id: 23,
+    topic: "Brain Death",
+    type: "multi",
+    stem: "Which criteria must be met BEFORE a patient can be declared brain dead? (Select all that apply.)",
+    options: [
+      "A. Body temperature must be normal",
+      "B. No CNS depressants on board",
+      "C. The cause of coma must be determined",
+      "D. Patient must be off the ventilator for 24 hours",
+      "E. No sympathetic nervous system response to atropine"
+    ],
+    correct: [0, 1, 2],
+    rationale: "Before declaring brain death: temperature must be normal, no CNS depressants can be present, and the cause of coma must be determined. The apnea test removes the patient from the vent for 8–10 minutes (not 24 hours). If atropine produces a SNS response, the patient cannot be declared brain dead.",
+    source: "Neuro Study Guide, p. 9 — Additional Criteria for brain death"
+  },
+
+  // ===== BRAIN INJURIES =====
+  {
+    id: 24,
+    topic: "Brain Injuries",
+    type: "single",
+    stem: "A patient sustains a head injury from a fall. An injury occurs directly beneath the site of impact AND on the opposite side. These injuries are classified respectively as:",
+    options: [
+      "A. Concussion and contusion",
+      "B. Coup and countercoup",
+      "C. Primary and secondary",
+      "D. Epidural and subdural"
+    ],
+    correct: [1],
+    rationale: "A coup injury occurs directly beneath the site of impact, while a countercoup injury occurs on the opposite side of impact due to the brain rebounding within the skull.",
+    source: "Neuro Study Guide, p. 14 — Coup & Countercoup Injury"
+  },
+  {
+    id: 25,
+    topic: "Brain Injuries",
+    type: "single",
+    stem: "A patient is being discharged after a concussion. The nurse teaches the patient about postconcussion syndrome. Which statement indicates the patient needs further teaching?",
+    options: [
+      "A. 'I may have headaches for several weeks.'",
+      "B. 'I should avoid reinjuring my brain before the concussion heals.'",
+      "C. 'Symptoms should resolve within 24 hours.'",
+      "D. 'I might experience behavioral changes and a shortened attention span.'"
+    ],
+    correct: [2],
+    rationale: "Postconcussion syndrome can last 2 weeks to 2 months and includes persistent headache, lethargy, behavioral changes, shortened attention span, and intellectual changes. Stating symptoms will resolve in 24 hours indicates a need for further education.",
+    source: "Neuro Study Guide, p. 14 — Postconcussion Syndrome: 2 weeks – 2 months"
+  },
+
+  // ===== SKULL FRACTURES =====
+  {
+    id: 26,
+    topic: "Skull Fractures",
+    type: "multi",
+    stem: "A patient is diagnosed with a basilar skull fracture. Which clinical manifestations does the nurse expect to find? (Select all that apply.)",
+    options: [
+      "A. Raccoon eyes (periorbital ecchymosis)",
+      "B. Battle's sign (bruising behind the ear)",
+      "C. CSF leaks with 'halo effect' on gauze",
+      "D. Bilateral pupil constriction",
+      "E. Protruding bone fragments"
+    ],
+    correct: [0, 1, 2],
+    rationale: "Basilar skull fractures present with raccoon eyes (periorbital ecchymosis), Battle's sign (bruising behind the ear), and CSF leaks due to a tear in the dural membrane, which produce a 'halo effect' on gauze.",
+    source: "Neuro Study Guide, p. 16 — Basilar Skull FX clinical manifestations"
+  },
+  {
+    id: 27,
+    topic: "Skull Fractures",
+    type: "single",
+    stem: "A patient with a basilar skull fracture requires gastric decompression. Which intervention is contraindicated?",
+    options: [
+      "A. Insertion of an orogastric tube",
+      "B. Insertion of a nasogastric tube",
+      "C. Placing the patient in semi-Fowler's position",
+      "D. Administering an antiemetic"
+    ],
+    correct: [1],
+    rationale: "NG tube insertion is absolutely contraindicated in basilar skull fractures because the tube could penetrate brain tissue through the fractured base of the skull. An orogastric tube should be used instead.",
+    source: "Neuro Study Guide, p. 16 — DO NOT INSERT NG TUBE—WILL PENETRATE BRAIN TISSUE"
+  },
+
+  // ===== VASCULAR INJURIES =====
+  {
+    id: 28,
+    topic: "Vascular Injuries",
+    type: "single",
+    stem: "A patient presents with a brief loss of consciousness immediately after a head injury, followed by a brief lucid interval, and then rapid deterioration. The nurse suspects:",
+    options: ["A. Subdural hematoma", "B. Epidural hematoma", "C. Subarachnoid hemorrhage", "D. Intracerebral hemorrhage"],
+    correct: [1],
+    rationale: "Epidural hematoma classically presents with fluctuating LOC—a brief loss of consciousness, brief return (lucid interval), then rapid deterioration. It involves arterial bleeding between the dura and inner table of the skull and carries a high risk for herniation.",
+    source: "Neuro Study Guide, p. 16 — Epidural Hematoma: Fluctuating LOC"
+  },
+  {
+    id: 29,
+    topic: "Vascular Injuries",
+    type: "single",
+    stem: "A patient with an epidural hematoma has pupil dilation on the same side as the injury and extremity weakness on the opposite side. These findings are described as:",
+    options: [
+      "A. Bilateral and symmetrical",
+      "B. Ipsilateral pupil dilation and contralateral weakness",
+      "C. Contralateral pupil dilation and ipsilateral weakness",
+      "D. Homolateral signs"
+    ],
+    correct: [1],
+    rationale: "Ipsilateral means on the same side as the injury (pupil dilation), while contralateral means on the opposite side (extremity weakness). This pattern is characteristic of both epidural and subdural hematomas.",
+    source: "Neuro Study Guide, p. 16 — Ipsilateral pupil dilation, Contralateral extremity weakness"
+  },
+  {
+    id: 30,
+    topic: "Vascular Injuries",
+    type: "single",
+    stem: "An elderly patient develops a chronic subdural hematoma weeks after a minor fall. The nurse knows subdural hematomas are more common in the elderly because of:",
+    options: [
+      "A. Increased arterial fragility",
+      "B. Physiological brain changes with aging, including bridging vein vulnerability",
+      "C. Higher incidence of hypertension",
+      "D. Decreased skull thickness"
+    ],
+    correct: [1],
+    rationale: "Subdural hematomas result from tearing of the bridging veins within the cerebral hemispheres. In the elderly, brain atrophy stretches these veins, making them more vulnerable. Subdural hematomas can be acute (24–48 hrs), subacute (2–14 days), or chronic (weeks to months).",
+    source: "Neuro Study Guide, p. 17 — MORE COMMON IN ELDERLY D/T PHYSIOLOGICAL CHANGES"
+  },
+  {
+    id: 31,
+    topic: "Vascular Injuries",
+    type: "single",
+    stem: "A patient presents with the 'worst headache of their life,' nuchal rigidity, positive Kernig's sign, and photophobia. The nurse suspects:",
+    options: [
+      "A. Epidural hematoma",
+      "B. Migraine headache",
+      "C. Subarachnoid hemorrhage",
+      "D. Tension headache"
+    ],
+    correct: [2],
+    rationale: "Subarachnoid hemorrhage (SAH) classically presents with the worst headache of the client's lifetime ('thunderclap'), meningeal irritation signs (nuchal rigidity, positive Kernig's and Brudzinski's signs), photophobia, and LOC changes without fluctuation.",
+    source: "Neuro Study Guide, p. 17 — SAH Clinical Manifestations"
+  },
+
+  // ===== STROKE / CVA =====
+  {
+    id: 32,
+    topic: "Stroke & CVA",
+    type: "single",
+    stem: "A patient arrives in the emergency department with stroke symptoms. The nurse asks, 'When was the last time the patient was at their normal baseline?' This question is critical because:",
+    options: [
+      "A. It helps determine the type of stroke",
+      "B. It determines eligibility for thrombolytic therapy (t-PA)",
+      "C. It determines insurance coverage for treatment",
+      "D. It is required for the NIH Stroke Scale"
+    ],
+    correct: [1],
+    rationale: "TLKW (Time Last Known Well) is crucial for determining whether the patient is a candidate for t-PA therapy, which must be administered within 3–4.5 hours of symptom onset.",
+    source: "Neuro Study Guide, p. 19 — TLKW? = Last time pt was at their 'normal'"
+  },
+  {
+    id: 33,
+    topic: "Stroke & CVA",
+    type: "single",
+    stem: "A nurse is preparing to administer tissue plasminogen activator (t-PA). The patient's blood pressure is 190/115 mm Hg. The nurse should:",
+    options: [
+      "A. Administer the t-PA immediately—time is critical",
+      "B. Hold the t-PA and notify the healthcare provider",
+      "C. Reduce the dose by half and administer",
+      "D. Recheck the blood pressure in 30 minutes"
+    ],
+    correct: [1],
+    rationale: "Hold parameters for t-PA are SBP >185 or DBP >110. With a BP of 190/115, both values exceed thresholds, so the t-PA should be held and the HCP notified. The major complication of t-PA is intracranial bleeding.",
+    source: "Neuro Study Guide, p. 21 — HOLD PARAMETERS: SBP > 185 / DBP > 110"
+  },
+  {
+    id: 34,
+    topic: "Stroke & CVA",
+    type: "single",
+    stem: "When administering t-PA, the bolus dose should be what percentage of the total dose?",
+    options: ["A. 5%", "B. 10%", "C. 25%", "D. 50%"],
+    correct: [1],
+    rationale: "The t-PA bolus dose is always 10% of the total dose ordered, administered over 1 minute. The remaining 90% is infused over 60 minutes, followed by a normal saline flush at the same rate.",
+    source: "Neuro Study Guide, p. 21 — Bolus Dose: Always 10% of total dose ordered"
+  },
+  {
+    id: 35,
+    topic: "Stroke & CVA",
+    type: "multi",
+    stem: "Which conditions are contraindications or precautions for t-PA administration? (Select all that apply.)",
+    options: [
+      "A. Platelet count of 85,000/mm³",
+      "B. Blood glucose of 45 mg/dL",
+      "C. Major surgery within the past 14 days",
+      "D. INR of 1.2 while on warfarin",
+      "E. Heparin received 24 hours ago with elevated aPTT"
+    ],
+    correct: [0, 1, 2, 4],
+    rationale: "Contraindications include: platelet count <100,000; blood glucose <50 or >400 mg/dL; major surgery/trauma within 14 days; heparin within 48 hours with elevated aPTT. Warfarin with INR >1.7 is a contraindication—an INR of 1.2 would not meet this threshold.",
+    source: "Neuro Study Guide, pp. 21–22 — t-PA Contraindications/Precautions"
+  },
+
+  // ===== CEREBRAL ANEURYSM =====
+  {
+    id: 36,
+    topic: "Cerebral Aneurysm",
+    type: "single",
+    stem: "Following a ruptured cerebral aneurysm, vasospasms most commonly occur within which timeframe?",
+    options: ["A. Within 24 hours", "B. 3–15 days, most common at 7–10 days", "C. 3–4 weeks", "D. 6–8 weeks"],
+    correct: [1],
+    rationale: "Vasospasms occur within 3–15 days following a ruptured aneurysm, with the most common timeframe being 7–10 days. A key diagnostic factor is that symptoms may wax and wane.",
+    source: "Neuro Study Guide, p. 22 — Vasospasms: within 3-15 days; Most common → 7-10 days"
+  },
+  {
+    id: 37,
+    topic: "Cerebral Aneurysm",
+    type: "single",
+    stem: "Triple H therapy for cerebral vasospasm management includes:",
+    options: [
+      "A. Hypothermia, hypotension, hyperventilation",
+      "B. Hypervolemia, hypertension, hemodilution",
+      "C. Hydration, heparinization, hypothermia",
+      "D. Hyperventilation, hyperglycemia, hyperbaric therapy"
+    ],
+    correct: [1],
+    rationale: "Triple H therapy consists of Hypervolemia, induced Hypertension, and Hemodilution. This keeps vessels open, prevents constriction, thins the blood, and decreases viscosity to maintain cerebral perfusion.",
+    source: "Neuro Study Guide, p. 22 — Triple H therapy: hypervolemic HTN w/ hemodilution"
+  },
+
+  // ===== SEIZURES =====
+  {
+    id: 38,
+    topic: "Seizures",
+    type: "single",
+    stem: "A patient is experiencing status epilepticus. According to the treatment algorithm, the FIRST-line medication is:",
+    options: [
+      "A. Phenytoin 20 mg/kg IV",
+      "B. Propofol infusion",
+      "C. Lorazepam 0.1 mg/kg IV at 2 mg/min",
+      "D. Phenobarbital loading dose"
+    ],
+    correct: [2],
+    rationale: "The status epilepticus algorithm begins with lorazepam (a benzodiazepine) at 0.1 mg/kg IV at 2 mg/min. If the seizure does not terminate, a loading dose of phenytoin is given. If seizures persist beyond 90 minutes, anesthesia with propofol or midazolam is initiated.",
+    source: "Neuro Study Guide, p. 26 — Status Epilepticus Algorithm"
+  },
+  {
+    id: 39,
+    topic: "Seizures",
+    type: "single",
+    stem: "A patient is receiving phenytoin (Dilantin) IV. Which IV fluid is the ONLY compatible solution?",
+    options: ["A. D5W", "B. Lactated Ringer's", "C. Normal saline (0.9% NaCl)", "D. D5 ½ NS"],
+    correct: [2],
+    rationale: "Phenytoin (Dilantin) is ONLY compatible with normal saline. It has a high pH of 12, making it extremely irritating to peripheral veins, and should preferably be given through a CVC.",
+    source: "Neuro Study Guide, p. 27 — phenytoin: ONLY compatible w/ NS"
+  },
+  {
+    id: 40,
+    topic: "Seizures",
+    type: "single",
+    stem: "A nurse observes a patient having a seizure. Which action is the priority?",
+    options: [
+      "A. Insert an oral airway during the seizure",
+      "B. Restrain the patient to prevent injury",
+      "C. Maintain a patent airway and protect from injury",
+      "D. Administer IV phenytoin immediately"
+    ],
+    correct: [2],
+    rationale: "Priority during a seizure: maintain patent airway, assist ventilations, stay with the patient, protect from injury, place in lateral recumbent position. Do NOT restrain. Do NOT insert anything into the mouth during active seizure.",
+    source: "Neuro Study Guide, p. 25 — Interventions: Patent airway, DO NOT RESTRAIN"
+  },
+  {
+    id: 41,
+    topic: "Seizures",
+    type: "single",
+    stem: "The reversal agent for benzodiazepine toxicity is:",
+    options: ["A. Naloxone (Narcan)", "B. Flumazenil (Romazicon)", "C. Protamine sulfate", "D. Atropine"],
+    correct: [1],
+    rationale: "Flumazenil (Romazicon) is the antagonist for benzodiazepines. Naloxone reverses opioids, protamine reverses heparin, and atropine blocks the PNS/treats bradycardia.",
+    source: "Neuro Study Guide, p. 26 — Antagonist → flumazenil (Romazicon)"
+  },
+
+  // ===== SPINAL CORD INJURY =====
+  {
+    id: 42,
+    topic: "Spinal Cord Injury",
+    type: "single",
+    stem: "A patient with a C3 spinal cord injury is admitted. The nurse's priority concern is:",
+    options: [
+      "A. Risk for autonomic dysreflexia",
+      "B. Loss of bladder function",
+      "C. Inability to breathe independently",
+      "D. Loss of sensation below the waist"
+    ],
+    correct: [2],
+    rationale: "C1–C3 injuries are usually fatal because the patient becomes apneic, has no ability to cough, and is ventilator dependent. Respiratory failure is the immediate life-threatening concern.",
+    source: "Neuro Study Guide, p. 28 — C1-C3 = usually fatal: Apneic, vent dependent"
+  },
+  {
+    id: 43,
+    topic: "Spinal Cord Injury",
+    type: "single",
+    stem: "A patient with a T4 spinal cord injury develops hypotension and bradycardia without evidence of hemorrhage. The nurse recognizes this as:",
+    options: [
+      "A. Spinal shock",
+      "B. Neurogenic shock",
+      "C. Hypovolemic shock",
+      "D. Cardiogenic shock"
+    ],
+    correct: [1],
+    rationale: "Neurogenic shock occurs in patients with T6 or higher SCI due to loss of autonomic nervous system signals to vessel walls, causing hypotension, bradycardia, and peripheral vasodilation. Treatment includes fluid challenge and vasopressors.",
+    source: "Neuro Study Guide, p. 29 — Neurogenic Shock: T6 or higher SCI"
+  },
+  {
+    id: 44,
+    topic: "Spinal Cord Injury",
+    type: "single",
+    stem: "A nurse is teaching about spinal shock. Which statement best describes this condition?",
+    options: [
+      "A. A permanent condition causing complete paralysis",
+      "B. A temporary syndrome due to spinal cord swelling lasting days to months",
+      "C. Hemorrhagic shock from spinal injury bleeding",
+      "D. Cardiac arrest secondary to spinal cord trauma"
+    ],
+    correct: [1],
+    rationale: "Spinal shock is a temporary syndrome caused by swelling of the spinal cord that can last days to months. Approximately 50% of SCI patients develop spinal shock. It presents with decreased/absent reflexes, loss of sensation, and flaccid paralysis. Treatment includes methylprednisolone.",
+    source: "Neuro Study Guide, p. 29 — Spinal Shock: temporary, days to months"
+  },
+  {
+    id: 45,
+    topic: "Spinal Cord Injury",
+    type: "single",
+    stem: "The leading cause of death in patients with spinal cord injury is:",
+    options: ["A. Renal failure", "B. Sepsis", "C. Pulmonary embolism", "D. Autonomic dysreflexia"],
+    correct: [2],
+    rationale: "Pulmonary embolism is the leading cause of death in patients with SCI. DVT and stress ulcers are most common in the first 3 months. Prevention includes anticoagulation with enoxaparin or heparin.",
+    source: "Neuro Study Guide, p. 30 — PE = leading cause of death in Pts w/ SCI"
+  },
+
+  // ===== AUTONOMIC DYSREFLEXIA =====
+  {
+    id: 46,
+    topic: "Autonomic Dysreflexia",
+    type: "single",
+    stem: "Autonomic dysreflexia is associated with spinal cord injuries at which level?",
+    options: ["A. T12 and below", "B. T10 and above", "C. T6 and above", "D. C3 and above only"],
+    correct: [2],
+    rationale: "Autonomic dysreflexia (AD) is only associated with SCI at T6 and above. The most common cause is a distended bowel or bladder. It can be life-threatening, potentially leading to MI, CVA, status epilepticus, or death if the stimulus is not removed.",
+    source: "Neuro Study Guide, p. 31 — Only associated w/ SCI T6 & above"
+  },
+  {
+    id: 47,
+    topic: "Autonomic Dysreflexia",
+    type: "multi",
+    stem: "A patient with a T4 SCI develops a severe headache and a BP of 220/110 mm Hg. The nurse suspects autonomic dysreflexia. What are the priority nursing actions? (Select all that apply.)",
+    options: [
+      "A. Place the patient flat to increase cerebral perfusion",
+      "B. Elevate the head of the bed and sit the patient up",
+      "C. Check for bladder distention and relieve if present",
+      "D. Check for fecal impaction",
+      "E. Notify the healthcare provider"
+    ],
+    correct: [1, 2, 3, 4],
+    rationale: "Priority nursing for AD: elevate HOB/sit patient up (NOT flat—this worsens HTN), determine the cause (relieve bladder distention, check for impaction, check for constrictive clothing), notify HCP, and administer medications as ordered.",
+    source: "Neuro Study Guide, p. 31 — Priority Nursing for AD"
+  },
+
+  // ===== GUILLAIN-BARRÉ SYNDROME =====
+  {
+    id: 48,
+    topic: "Guillain-Barré Syndrome",
+    type: "single",
+    stem: "A nurse is caring for a patient with Guillain-Barré syndrome. The key characteristic pattern of this condition is:",
+    options: [
+      "A. Descending paralysis starting from the cranial nerves",
+      "B. Ascending polyneuropathic paralysis",
+      "C. Random, patchy areas of weakness",
+      "D. Unilateral paralysis similar to stroke"
+    ],
+    correct: [1],
+    rationale: "The key factor in Guillain-Barré syndrome is ascending polyneuropathic paralysis—weakness begins in the lower extremities and progresses upward. Respiratory function is a potential concern as the paralysis ascends.",
+    source: "Neuro Study Guide, p. 33 — Key factor → ascending polyneuropathic paralysis"
+  },
+  {
+    id: 49,
+    topic: "Guillain-Barré Syndrome",
+    type: "multi",
+    stem: "Which treatments are used for Guillain-Barré syndrome? (Select all that apply.)",
+    options: [
+      "A. Plasmapheresis",
+      "B. Intravenous immunoglobulin (IVIG)",
+      "C. Thrombolytic therapy",
+      "D. High-dose corticosteroids",
+      "E. Cardiac monitoring for autonomic dysfunction"
+    ],
+    correct: [0, 1, 4],
+    rationale: "GBS treatment includes plasmapheresis (plasma separated from blood, cells returned without plasma), IVIG, and cardiac monitoring due to autonomic dysfunction (unstable BP, bradycardia, heart block, asystole). Best response to treatment is within the first few weeks of onset.",
+    source: "Neuro Study Guide, pp. 33–34 — GBS Drug Therapy & Cardiac Dysfunction"
+  },
+
+  // ===== NEURO PHARMACOLOGY =====
+  {
+    id: 50,
+    topic: "Neuro Pharmacology",
+    type: "single",
+    stem: "A nurse is administering IV mannitol to a patient with IICP. The nurse should HOLD the medication if the serum osmolality is greater than:",
+    options: ["A. 280 mOsm/kg", "B. 300 mOsm/kg", "C. 310 mOsm/kg", "D. 320 mOsm/kg"],
+    correct: [3],
+    rationale: "The hold parameter for mannitol is serum osmolality >320 mOsm/kg. Mannitol works by increasing osmotic pressure, pulling water out of cells and into the bloodstream. Nursing implications include monitoring electrolytes (sodium loss), urine output, signs of dehydration, and renal function.",
+    source: "Neuro Study Guide, p. 36 — HOLD PARAMETER → OSMOLALITY > 320"
+  },
+  {
+    id: 51,
+    topic: "Neuro Pharmacology",
+    type: "single",
+    stem: "A patient with IICP is receiving 3% hypertonic saline. The nurse monitors for which potential complication?",
+    options: [
+      "A. Hypotension",
+      "B. Hyperkalemia",
+      "C. Pulmonary edema",
+      "D. Metabolic acidosis"
+    ],
+    correct: [2],
+    rationale: "3% hypertonic saline pulls fluid from cerebral tissue into blood vessels via osmotic gradient. Nursing implications include monitoring serum sodium levels, renal function, and watching for CHF/pulmonary edema. It is administered via central venous catheter at 30 mL/hr as it can be caustic to veins.",
+    source: "Neuro Study Guide, p. 36 — 3% NaCl: Monitor for CHF / pulmonary edema"
+  },
+  {
+    id: 52,
+    topic: "Neuro Pharmacology",
+    type: "single",
+    stem: "Nimodipine (Nimotop) is prescribed for a patient post-SAH. The nurse understands the primary purpose of this medication is to:",
+    options: [
+      "A. Reduce intracranial pressure",
+      "B. Prevent cerebral vasospasms",
+      "C. Control seizure activity",
+      "D. Decrease blood viscosity"
+    ],
+    correct: [1],
+    rationale: "Nimodipine is a calcium channel blocker with neuroprotective properties. It is normally prescribed for 21 days following aneurysm clipping or SAH to prevent vasospasms and causes peripheral and arterial vasodilation.",
+    source: "Neuro Study Guide, pp. 37–38 — Nimodipine: Prevents vasospasms"
+  },
+  {
+    id: 53,
+    topic: "Neuro Pharmacology",
+    type: "single",
+    stem: "A nurse is caring for a patient in a barbiturate-induced coma for refractory ICP. Which statement is correct regarding this therapy?",
+    options: [
+      "A. Naloxone can be used to reverse the effects",
+      "B. There is no reversal agent; support the respiratory system",
+      "C. Flumazenil is the reversal agent",
+      "D. The patient will maintain corneal reflexes"
+    ],
+    correct: [1],
+    rationale: "Phenobarbital has NO reversal agent. The nurse must support the respiratory system until the medication wears off. The patient will be on mechanical ventilation, may develop hypothermia, paralytic ileus, and will lose corneal reflexes. Pneumonia is also common.",
+    source: "Neuro Study Guide, pp. 26, 37 — Barbiturates: NO ANTAGONIST"
+  },
+  {
+    id: 54,
+    topic: "Neuro Pharmacology",
+    type: "single",
+    stem: "Corticosteroids such as dexamethasone are indicated for cerebral edema. However, they are contraindicated in:",
+    options: [
+      "A. Brain tumors",
+      "B. Spinal cord injuries",
+      "C. Traumatic brain injuries",
+      "D. Meningitis"
+    ],
+    correct: [2],
+    rationale: "Corticosteroids are contraindicated in traumatic brain injuries (TBIs) because they do not help with the type of edema that accompanies tissue damage. They are indicated for spinal cord injury and non-traumatic cerebral edema.",
+    source: "Neuro Study Guide, p. 35 — CI IN TBIs—do not help w/ edema from tissue damage"
+  },
+
+  // ===== ABNORMAL RESPIRATORY PATTERNS =====
+  {
+    id: 55,
+    topic: "Neurologic Assessment",
+    type: "single",
+    stem: "A patient exhibits a breathing pattern with alternating cycles of hyperventilation and apnea. The nurse documents this as:",
+    options: [
+      "A. Central neurogenic hyperventilation",
+      "B. Cheyne-Stokes respirations",
+      "C. Ataxic breathing",
+      "D. Cluster breathing"
+    ],
+    correct: [1],
+    rationale: "Cheyne-Stokes respirations are characterized by an increased and decreased pattern with apnea—cycles of hyperventilation followed by apnea. Central neurogenic hyperventilation is sustained, regular, rapid, and deep. Ataxic breathing is irregular with some deep and some shallow breaths.",
+    source: "Neuro Study Guide, p. 6 — Abnormal Respiratory Patterns"
+  },
+
+  // ===== VENTILATED PATIENT =====
+  {
+    id: 56,
+    topic: "ICP & IICP",
+    type: "multi",
+    stem: "A nurse is suctioning a ventilated neuro patient. Which interventions are appropriate? (Select all that apply.)",
+    options: [
+      "A. Elevate HOB to 30 degrees",
+      "B. Suction for no more than 10 seconds",
+      "C. Hyperoxygenate before and between passes",
+      "D. Limit to 2 passes down the ETT",
+      "E. Perform aggressive deep suctioning for thorough clearance"
+    ],
+    correct: [0, 1, 2, 3],
+    rationale: "For ventilated neuro patients: HOB at 30 degrees, suction <10 seconds per pass, hyperoxygenate before and between suctioning, and limit to 2 passes only. Aggressive suctioning can increase ICP.",
+    source: "Neuro Study Guide, p. 6 — RN Interventions: Ventilated Pt"
+  },
+
+  // ===== APHASIA =====
+  {
+    id: 57,
+    topic: "Stroke & CVA",
+    type: "single",
+    stem: "A patient post-stroke can understand spoken and written communication but cannot speak or write. The nurse identifies this as:",
+    options: ["A. Wernicke's aphasia", "B. Broca's aphasia", "C. Mixed aphasia", "D. Global aphasia"],
+    correct: [1],
+    rationale: "Broca's aphasia (motor/expressive) involves the inability to speak or write, but the patient CAN comprehend speech and written communication. Wernicke's aphasia (sensory/receptive) is the inability to understand and interpret oral or written communication.",
+    source: "Neuro Study Guide, pp. 4–5 — Broca's: Motor OR expressive"
+  },
+
+  // ===== BURNS =====
+  {
+    id: 58,
+    topic: "Burns",
+    type: "single",
+    stem: "A patient has a burn that is dry, leathery, and painless with no sensation. The nurse classifies this as a:",
+    options: [
+      "A. Superficial (first-degree) burn",
+      "B. Partial-thickness (second-degree) burn",
+      "C. Full-thickness (third-degree) burn",
+      "D. Superficial partial-thickness burn"
+    ],
+    correct: [2],
+    rationale: "Full-thickness (third-degree) burns destroy all skin elements and local nerve endings. They appear dry, hard, leathery, and may be deep red, black, yellow, or white. There is no sensation or pain because nerve endings are destroyed. Skin grafting is required.",
+    source: "Burns PPT, Slide 7 — Full-thickness: dry/hard skin, no sensation/pain"
+  },
+  {
+    id: 59,
+    topic: "Burns",
+    type: "single",
+    stem: "Using the Parkland formula, calculate the 24-hour fluid requirement for an 80 kg patient with 40% TBSA burns using 2 mL/kg/%TBSA:",
+    options: ["A. 3,200 mL", "B. 6,400 mL", "C. 9,600 mL", "D. 12,800 mL"],
+    correct: [1],
+    rationale: "Parkland formula: 2–4 mL × kg × %TBSA. Using 2 mL: 2 × 80 × 40 = 6,400 mL in 24 hours. Half (3,200 mL) is given in the first 8 hours, then ¼ in each of the remaining 8-hour periods.",
+    source: "Burns PPT, Slide 27 — Parkland Formula"
+  },
+  {
+    id: 60,
+    topic: "Burns",
+    type: "single",
+    stem: "A patient weighing 70 kg with 50% TBSA burns is ordered 7,000 mL of IV fluid over 24 hours per the Parkland formula. What is the rate for the FIRST 8 hours?",
+    options: ["A. 218.75 mL/hr", "B. 291.67 mL/hr", "C. 437.5 mL/hr", "D. 875 mL/hr"],
+    correct: [2],
+    rationale: "Half of the total volume is given in the first 8 hours: 7,000 ÷ 2 = 3,500 mL. Rate = 3,500 ÷ 8 = 437.5 mL/hr. The second and third 8-hour periods each receive ¼ of the total (1,750 mL = 218.75 mL/hr).",
+    source: "Burns PPT, Slide 28 — Parkland Formula Application"
+  },
+  {
+    id: 61,
+    topic: "Burns",
+    type: "multi",
+    stem: "During the emergent phase of a burn injury, which goals of management are priorities? (Select all that apply.)",
+    options: [
+      "A. Secure the airway",
+      "B. Fluid replacement",
+      "C. Prevent infection",
+      "D. Wound debridement",
+      "E. Maintain body temperature"
+    ],
+    correct: [0, 1, 2, 4],
+    rationale: "During the emergent phase (first 48 hours), priorities include: securing the airway, fluid replacement, preventing infection, maintaining body temperature, and providing emotional support. Wound debridement is part of the acute phase management.",
+    source: "Burns PPT, Slide 31 — Emergent Phase Goals"
+  },
+  {
+    id: 62,
+    topic: "Burns",
+    type: "single",
+    stem: "A burn patient develops dark reddish-brown urine. The nurse recognizes this is most likely caused by:",
+    options: [
+      "A. Dehydration from inadequate fluid replacement",
+      "B. Myoglobin released from damaged muscle tissue",
+      "C. Urinary tract infection",
+      "D. Side effect of topical silver sulfadiazine"
+    ],
+    correct: [1],
+    rationale: "Myoglobin is released from damaged muscle and circulates to the kidneys, producing dark reddish-brown urine (myoglobinuria). This can impair renal function, so the nurse must assess renal function, BUN, creatinine, and sodium levels.",
+    source: "Burns PPT, Slide 35 — Myoglobin released from damaged muscle"
+  },
+  {
+    id: 63,
+    topic: "Burns",
+    type: "single",
+    stem: "A burn patient has diminished peripheral pulses in a circumferentially burned extremity despite adequate fluid resuscitation. The nurse anticipates which emergent procedure?",
+    options: ["A. Fasciotomy", "B. Escharotomy", "C. Skin grafting", "D. Amputation"],
+    correct: [1],
+    rationale: "When a circumferentially burned extremity has diminished/absent pulses despite adequate resuscitation, an emergent escharotomy is needed. This procedure involves surgical incision through the burn eschar to relieve constriction and restore circulation.",
+    source: "Burns PPT, Slide 38 — Escharotomy: diminished pulses with good urine output"
+  },
+  {
+    id: 64,
+    topic: "Burns",
+    type: "single",
+    stem: "A burn patient with carbon monoxide poisoning may present with which signs and symptoms?",
+    options: [
+      "A. Cyanosis, dyspnea, and wheezing",
+      "B. Cherry red skin, fatigue, changes in LOC, and dysrhythmias",
+      "C. Jaundice, abdominal pain, and dark urine",
+      "D. Petechiae, bleeding gums, and bruising"
+    ],
+    correct: [1],
+    rationale: "Carbon monoxide poisoning presents with fatigue, irritability, dysrhythmias, vomiting, syncope, coma, hypertension, tinnitus, changes in LOC, and cherry red skin coloring.",
+    source: "Burns PPT, Slide 32 — Inhalation injuries S/S"
+  },
+  {
+    id: 65,
+    topic: "Burns",
+    type: "multi",
+    stem: "Which lab values are expected during the emergent phase of a major burn? (Select all that apply.)",
+    options: [
+      "A. Elevated hemoglobin and hematocrit",
+      "B. Decreased sodium",
+      "C. Elevated potassium",
+      "D. Elevated glucose",
+      "E. Elevated albumin"
+    ],
+    correct: [0, 1, 2, 3],
+    rationale: "Emergent phase labs: Hgb/Hct elevated (due to fluid volume loss/blood viscosity), sodium decreased (lost with plasma leak), potassium elevated (disruption of Na/K pump, tissue destruction, RBC hemolysis), glucose elevated (stress response), and protein/albumin are LOW (not elevated).",
+    source: "Burns PPT, Slide 44 — Emergent Labs"
+  },
+  {
+    id: 66,
+    topic: "Burns",
+    type: "single",
+    stem: "The greatest threat to a patient during the cardiovascular assessment of a burn injury is:",
+    options: ["A. Infection", "B. Hypothermia", "C. Shock", "D. Pain"],
+    correct: [2],
+    rationale: "Shock is identified as the greatest threat during cardiovascular assessment of burn injuries. The nurse must monitor vital signs, arrhythmias, and organ perfusion, looking for clinical manifestations indicating adequate (or inadequate) organ perfusion.",
+    source: "Burns PPT, Slide 34 — Shock: the greatest threat"
+  },
+  {
+    id: 67,
+    topic: "Burns",
+    type: "multi",
+    stem: "A nurse identifies burn patterns suspicious for non-accidental injury. Which findings raise this concern? (Select all that apply.)",
+    options: [
+      "A. Scald burns with well-demarcated lines and absence of splash marks",
+      "B. History inconsistent with the burn pattern",
+      "C. Patterned contact burns",
+      "D. Scald burns that are full-thickness",
+      "E. Burns on the forearm from a cooking accident"
+    ],
+    correct: [0, 1, 2, 3],
+    rationale: "Indicators of non-accidental burns include: history inconsistent with the burn pattern, scald burns with well-demarcated lines and no splash marks, scald burns that are full-thickness, and patterned contact burns. A cooking accident on the forearm would be consistent with the reported mechanism.",
+    source: "Burns PPT, Slide 17 — Non-accidental Burns"
+  },
+
+  // ===== CEREBRAL SALT WASTING =====
+  {
+    id: 68,
+    topic: "Neuro Pharmacology",
+    type: "single",
+    stem: "A nurse is caring for a patient with cerebral salt wasting syndrome (CSW). The treatment includes 3% NaCl administered at what rate?",
+    options: ["A. 10 mL/hr", "B. 20 mL/hr", "C. 30 mL/hr", "D. 50 mL/hr"],
+    correct: [2],
+    rationale: "For cerebral salt wasting syndrome, treatment includes sodium replacement with 3% NaCl and NaCl tablets, volume replacement with 0.9% NS, and a goal of positive sodium balance. IV 3% NaCl is administered at 30 mL/hr. Serum Na+ levels should be checked every 6 hours.",
+    source: "Neuro Study Guide, pp. 34–35 — CSW: IV administration at 30 mL/hr"
+  },
+
+  // ===== INTRACRANIAL TUMORS =====
+  {
+    id: 69,
+    topic: "Brain Injuries",
+    type: "single",
+    stem: "A patient is diagnosed with glioblastoma multiforme (GBM). The nurse explains to the family that this tumor type has a prognosis of approximately:",
+    options: ["A. 5–10 years", "B. 3–5 years", "C. 1–1.5 years", "D. 6 months"],
+    correct: [2],
+    rationale: "GBM is the most aggressive and invasive type of brain tumor (a glioma). It embeds like tree roots into brain tissue, making complete removal impossible. Prognosis is typically 1–1.5 years (poor prognosis).",
+    source: "Neuro Study Guide, p. 19 — GBM: 1-1.5 years of life (poor prognosis)"
+  },
+
+  // ===== CRANIOTOMY =====
+  {
+    id: 70,
+    topic: "Brain Injuries",
+    type: "single",
+    stem: "After a craniotomy, the nurse discovers the patient's bone flap was not replaced. The MOST important nursing action is to:",
+    options: [
+      "A. Position the patient on the operative side",
+      "B. Place a sign at the head of bed indicating the missing bone flap",
+      "C. Apply a pressure dressing over the site",
+      "D. Keep the HOB flat"
+    ],
+    correct: [1],
+    rationale: "If the bone flap is missing after craniotomy, a sign must be placed at the HOB stating so. The patient CANNOT be placed on the affected side, as there is no bony protection for the brain in that area.",
+    source: "Neuro Study Guide, p. 24 — IF BONE FLAP MISSING, PLACE SIGN; CANNOT PLACE ON AFFECTED SIDE"
+  },
+
+  // ===== DEEP TENDON REFLEXES =====
+  {
+    id: 71,
+    topic: "Neurologic Assessment",
+    type: "single",
+    stem: "A patient's deep tendon reflexes are graded as 4+ with clonus. The nurse interprets this finding as:",
+    options: [
+      "A. Normal reflexes",
+      "B. Brisk, exaggerated reflexes",
+      "C. Hyperreflexia with repetitive rhythmic contraction",
+      "D. Absent reflexes requiring reinforcement"
+    ],
+    correct: [2],
+    rationale: "DTR grading: 0 = absent, 1+ = trace/weak, 2+ = normal, 3+ = brisk/exaggerated, 4+ = hyperreflexia with clonus (repetitive vibratory movements/continued rhythmic contraction).",
+    source: "Neuro Study Guide, p. 7 — Deep Tendon Reflexes scale"
+  },
+
+  // ===== HALO BRACE =====
+  {
+    id: 72,
+    topic: "Spinal Cord Injury",
+    type: "single",
+    stem: "A patient is being discharged with a halo brace. The nurse verifies that a wrench is attached to the wool vest because:",
+    options: [
+      "A. It is needed for daily pin-site care",
+      "B. It is used to tighten the pins during follow-up visits",
+      "C. It allows emergency removal if the patient is choking, aspirating, or vomiting",
+      "D. It is used to adjust the brace for comfort"
+    ],
+    correct: [2],
+    rationale: "A wrench must always be attached to the halo brace wool vest for emergencies such as aspiration, vomiting, or choking, when rapid removal of the anterior vest may be necessary to perform CPR or clear the airway.",
+    source: "Neuro Study Guide, p. 30 — Wrench always attached for emergencies"
+  },
+
+  // ===== BURNS: COMPARTMENT SYNDROME =====
+  {
+    id: 73,
+    topic: "Burns",
+    type: "single",
+    stem: "A nurse assesses a burned extremity and finds the '6 Ps' of compartment syndrome. Which finding is NOT one of the 6 Ps?",
+    options: [
+      "A. Pain",
+      "B. Paresthesia",
+      "C. Purulence",
+      "D. Pulselessness"
+    ],
+    correct: [2],
+    rationale: "The 6 Ps of compartment syndrome are: Pain, Paresthesia, Paralysis, Pallor, Pulselessness, and Polar (cold). Purulence (pus) is a sign of infection, not compartment syndrome.",
+    source: "Burns PPT, Slide 37 — Compartment Syndrome: 6 Ps"
+  },
+
+  // ===== ICP WAVEFORMS =====
+  {
+    id: 74,
+    topic: "EVD Management",
+    type: "single",
+    stem: "When monitoring ICP waveforms, the P2 component represents:",
+    options: [
+      "A. Arterial pulsation",
+      "B. Relative brain volume",
+      "C. Venous pulsations",
+      "D. CSF production rate"
+    ],
+    correct: [1],
+    rationale: "ICP waveform components: P1 = arterial pulsation, P2 = relative brain volume (when P2 exceeds P1, it suggests decreased intracranial compliance), P3 = venous pulsations.",
+    source: "Neuro Study Guide, p. 12 — P1, P2, P3 waveform components"
+  },
+
+  // ===== BURNS: NUTRITION =====
+  {
+    id: 75,
+    topic: "Burns",
+    type: "single",
+    stem: "A burn patient is in the acute phase of injury. The nurse understands that GI complications can include bacterial translocation, which can lead to:",
+    options: [
+      "A. Peptic ulcer disease",
+      "B. Multiorgan dysfunction syndrome (MODS)",
+      "C. Malabsorption syndrome",
+      "D. Celiac disease"
+    ],
+    correct: [1],
+    rationale: "In burn patients, the intestinal mucosa loses its ability to contain bacteria within the intestinal lumen. This bacterial translocation allows bacteria to move to other parts of the body, which is a cause of MODS (multiorgan dysfunction syndrome).",
+    source: "Burns PPT, Slide 36 — Bacterial translocation: cause of MODS"
+  },
+];
+
+const TOPICS = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function QuestionCard({ question, index, selected, onSelect, submitted }) {
+  const isCorrect = submitted && arraysEqual(selected.sort(), question.correct.sort());
+  const isMissed = submitted && !isCorrect;
+
+  return (
+    <div style={{
+      background: "var(--bg-card, #ffffff)",
+      border: submitted
+        ? isCorrect ? "2px solid #22c55e" : "2px solid #ef4444"
+        : "1px solid var(--border, #e2e8f0)",
+      borderRadius: 12,
+      padding: "20px 24px",
+      marginBottom: 20,
+      transition: "border-color 0.3s"
+    }}>
+      <div style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 12 }}>
+        <span style={{
+          background: question.type === "multi" ? "#7c3aed" : "#2563eb",
+          color: "#fff",
+          borderRadius: 6,
+          padding: "2px 10px",
+          fontSize: 12,
+          fontWeight: 700,
+          whiteSpace: "nowrap",
+          marginTop: 2
+        }}>
+          {question.type === "multi" ? "SATA" : "MC"}
+        </span>
+        <span style={{
+          fontSize: 11,
+          color: "var(--text-dim, #94a3b8)",
+          background: "var(--bg-tag, #f1f5f9)",
+          borderRadius: 4,
+          padding: "3px 8px",
+          whiteSpace: "nowrap",
+          marginTop: 2
+        }}>{question.topic}</span>
+      </div>
+      <p style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.55, margin: "0 0 14px", color: "var(--text, #1e293b)" }}>
+        {index + 1}. {question.stem}
+      </p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {question.options.map((opt, oi) => {
+          const isSelected = selected.includes(oi);
+          const isOptionCorrect = question.correct.includes(oi);
+          let optBg = "var(--bg-option, #f8fafc)";
+          let optBorder = "1px solid var(--border-option, #e2e8f0)";
+          let optColor = "var(--text, #1e293b)";
+
+          if (submitted) {
+            if (isOptionCorrect) {
+              optBg = "#dcfce7"; optBorder = "2px solid #22c55e";
+            } else if (isSelected && !isOptionCorrect) {
+              optBg = "#fee2e2"; optBorder = "2px solid #ef4444";
+            }
+          } else if (isSelected) {
+            optBg = "#dbeafe"; optBorder = "2px solid #2563eb";
+          }
+
+          return (
+            <button
+              key={oi}
+              onClick={() => !submitted && onSelect(question.id, oi, question.type)}
+              disabled={submitted}
+              style={{
+                background: optBg,
+                border: optBorder,
+                borderRadius: 8,
+                padding: "10px 14px",
+                textAlign: "left",
+                cursor: submitted ? "default" : "pointer",
+                fontSize: 14,
+                lineHeight: 1.45,
+                color: optColor,
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                transition: "all 0.15s"
+              }}
+            >
+              <span style={{
+                width: 20, height: 20, minWidth: 20,
+                borderRadius: question.type === "multi" ? 4 : 10,
+                border: isSelected ? "2px solid #2563eb" : "2px solid #cbd5e1",
+                background: isSelected ? "#2563eb" : "transparent",
+                display: "flex", alignItems: "center", justifyContent: "center"
+              }}>
+                {isSelected && <span style={{ color: "#fff", fontSize: 12, fontWeight: 700 }}>✓</span>}
+              </span>
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+      {submitted && (
+        <div style={{
+          marginTop: 14,
+          padding: "14px 16px",
+          background: isCorrect ? "#f0fdf4" : "#fef2f2",
+          borderRadius: 8,
+          borderLeft: `4px solid ${isCorrect ? "#22c55e" : "#ef4444"}`
+        }}>
+          <p style={{ margin: 0, fontWeight: 700, fontSize: 13, color: isCorrect ? "#166534" : "#991b1b", marginBottom: 6 }}>
+            {isCorrect ? "✓ Correct!" : "✗ Incorrect"}
+          </p>
+          <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--text, #1e293b)" }}>{question.rationale}</p>
+          <p style={{ margin: "8px 0 0", fontSize: 11, color: "var(--text-dim, #64748b)", fontStyle: "italic" }}>
+            📖 {question.source}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function arraysEqual(a, b) {
+  if (a.length !== b.length) return false;
+  const sa = [...a].sort();
+  const sb = [...b].sort();
+  return sa.every((v, i) => v === sb[i]);
+}
+
+window.NCLEXTestBank = function NCLEXTestBank() {
+  const [selectedTopics, setSelectedTopics] = useState(new Set(TOPICS));
+  const [questionCount, setQuestionCount] = useState(20);
+  const [activeQuiz, setActiveQuiz] = useState(null);
+  const [answers, setAnswers] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+  const [showTopicFilter, setShowTopicFilter] = useState(false);
+
+  const filteredPool = useMemo(() =>
+    QUESTIONS.filter(q => selectedTopics.has(q.topic)),
+    [selectedTopics]
+  );
+
+  const startQuiz = useCallback(() => {
+    const count = Math.min(questionCount, filteredPool.length);
+    setActiveQuiz(shuffle(filteredPool).slice(0, count));
+    setAnswers({});
+    setSubmitted(false);
+  }, [filteredPool, questionCount]);
+
+  const handleSelect = useCallback((qid, optIndex, type) => {
+    setAnswers(prev => {
+      const current = prev[qid] || [];
+      if (type === "single") return { ...prev, [qid]: [optIndex] };
+      return {
+        ...prev,
+        [qid]: current.includes(optIndex)
+          ? current.filter(i => i !== optIndex)
+          : [...current, optIndex]
+      };
+    });
+  }, []);
+
+  const score = useMemo(() => {
+    if (!submitted || !activeQuiz) return { correct: 0, total: 0 };
+    let correct = 0;
+    activeQuiz.forEach(q => {
+      const sel = (answers[q.id] || []).sort();
+      if (arraysEqual(sel, q.correct.sort())) correct++;
+    });
+    return { correct, total: activeQuiz.length };
+  }, [submitted, activeQuiz, answers]);
+
+  const toggleTopic = (t) => {
+    setSelectedTopics(prev => {
+      const n = new Set(prev);
+      n.has(t) ? n.delete(t) : n.add(t);
+      return n;
+    });
+  };
+
+  // ---- SETUP SCREEN ----
+  if (!activeQuiz) {
+    return (
+      <div style={{
+        fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
+        maxWidth: 720,
+        margin: "0 auto",
+        padding: 24,
+        color: "var(--text, #1e293b)"
+      }}>
+        <div style={{ textAlign: "center", marginBottom: 32 }}>
+          <h1 style={{ fontSize: 26, fontWeight: 800, margin: "0 0 6px", color: "var(--text, #0f172a)" }}>
+            NCLEX-Style Test Bank
+          </h1>
+          <p style={{ fontSize: 14, color: "var(--text-dim, #64748b)", margin: 0 }}>
+            Neurology & Burns — {QUESTIONS.length} questions available
+          </p>
+        </div>
+
+        {/* Topic Filter */}
+        <div style={{
+          background: "var(--bg-card, #ffffff)",
+          border: "1px solid var(--border, #e2e8f0)",
+          borderRadius: 12,
+          padding: 20,
+          marginBottom: 20
+        }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>Topics ({selectedTopics.size}/{TOPICS.length})</h3>
+            <button onClick={() => setShowTopicFilter(!showTopicFilter)} style={{
+              background: "none", border: "none", color: "#2563eb", cursor: "pointer", fontSize: 13, fontWeight: 600
+            }}>
+              {showTopicFilter ? "Hide" : "Customize"}
+            </button>
+          </div>
+          {showTopicFilter && (
+            <div>
+              <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                <button onClick={() => setSelectedTopics(new Set(TOPICS))} style={{
+                  background: "#dbeafe", color: "#1d4ed8", border: "none", borderRadius: 6, padding: "4px 12px", cursor: "pointer", fontSize: 12, fontWeight: 600
+                }}>Select All</button>
+                <button onClick={() => setSelectedTopics(new Set())} style={{
+                  background: "#fee2e2", color: "#991b1b", border: "none", borderRadius: 6, padding: "4px 12px", cursor: "pointer", fontSize: 12, fontWeight: 600
+                }}>Clear All</button>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {TOPICS.map(t => {
+                  const count = QUESTIONS.filter(q => q.topic === t).length;
+                  const active = selectedTopics.has(t);
+                  return (
+                    <button key={t} onClick={() => toggleTopic(t)} style={{
+                      background: active ? "#2563eb" : "var(--bg-option, #f1f5f9)",
+                      color: active ? "#fff" : "var(--text, #475569)",
+                      border: "none",
+                      borderRadius: 20,
+                      padding: "5px 14px",
+                      fontSize: 12,
+                      fontWeight: 600,
+                      cursor: "pointer",
+                      transition: "all 0.15s"
+                    }}>
+                      {t} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Question Count */}
+        <div style={{
+          background: "var(--bg-card, #ffffff)",
+          border: "1px solid var(--border, #e2e8f0)",
+          borderRadius: 12,
+          padding: 20,
+          marginBottom: 20
+        }}>
+          <h3 style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 700 }}>Number of Questions</h3>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {[10, 20, 30, 50, filteredPool.length].map(n => {
+              if (n > filteredPool.length) return null;
+              const label = n === filteredPool.length ? `All (${n})` : n;
+              return (
+                <button key={n} onClick={() => setQuestionCount(n)} style={{
+                  background: questionCount === n ? "#2563eb" : "var(--bg-option, #f1f5f9)",
+                  color: questionCount === n ? "#fff" : "var(--text, #475569)",
+                  border: "none", borderRadius: 8, padding: "8px 20px", cursor: "pointer",
+                  fontWeight: 700, fontSize: 14
+                }}>
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Start */}
+        <button onClick={startQuiz} disabled={filteredPool.length === 0} style={{
+          width: "100%",
+          padding: "14px 0",
+          background: filteredPool.length === 0 ? "#94a3b8" : "#2563eb",
+          color: "#fff",
+          border: "none",
+          borderRadius: 12,
+          fontSize: 16,
+          fontWeight: 700,
+          cursor: filteredPool.length === 0 ? "default" : "pointer",
+          transition: "background 0.2s"
+        }}>
+          Start Exam ({Math.min(questionCount, filteredPool.length)} questions)
+        </button>
+      </div>
+    );
+  }
+
+  // ---- QUIZ SCREEN ----
+  const answeredCount = Object.keys(answers).length;
+  const pct = submitted ? Math.round((score.correct / score.total) * 100) : 0;
+
+  return (
+    <div style={{
+      fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
+      maxWidth: 740,
+      margin: "0 auto",
+      padding: "16px 20px 60px",
+      color: "var(--text, #1e293b)"
+    }}>
+      {/* Header */}
+      <div style={{
+        position: "sticky", top: 0, zIndex: 10,
+        background: "var(--bg, #f8fafc)",
+        padding: "12px 0 10px",
+        borderBottom: "1px solid var(--border, #e2e8f0)",
+        marginBottom: 20,
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: 8
+      }}>
+        <div>
+          <span style={{ fontWeight: 700, fontSize: 15 }}>
+            {submitted
+              ? `Score: ${score.correct}/${score.total} (${pct}%)`
+              : `Answered: ${answeredCount}/${activeQuiz.length}`
+            }
+          </span>
+          {submitted && (
+            <span style={{
+              marginLeft: 10,
+              padding: "2px 10px",
+              borderRadius: 20,
+              fontSize: 12,
+              fontWeight: 700,
+              background: pct >= 80 ? "#dcfce7" : pct >= 60 ? "#fef9c3" : "#fee2e2",
+              color: pct >= 80 ? "#166534" : pct >= 60 ? "#854d0e" : "#991b1b"
+            }}>
+              {pct >= 80 ? "PASS" : pct >= 60 ? "BORDERLINE" : "NEEDS REVIEW"}
+            </span>
+          )}
+        </div>
+        <div style={{ display: "flex", gap: 8 }}>
+          {!submitted && (
+            <button onClick={() => setSubmitted(true)} style={{
+              background: "#2563eb", color: "#fff", border: "none", borderRadius: 8,
+              padding: "8px 20px", fontWeight: 700, fontSize: 13, cursor: "pointer"
+            }}>
+              Submit All
+            </button>
+          )}
+          <button onClick={() => { setActiveQuiz(null); setAnswers({}); setSubmitted(false); }} style={{
+            background: "var(--bg-option, #f1f5f9)", color: "var(--text, #475569)", border: "1px solid var(--border, #e2e8f0)",
+            borderRadius: 8, padding: "8px 16px", fontWeight: 600, fontSize: 13, cursor: "pointer"
+          }}>
+            {submitted ? "New Exam" : "Exit"}
+          </button>
+        </div>
+      </div>
+
+      {/* Score Summary */}
+      {submitted && (
+        <div style={{
+          background: pct >= 80 ? "#f0fdf4" : pct >= 60 ? "#fefce8" : "#fef2f2",
+          border: `2px solid ${pct >= 80 ? "#22c55e" : pct >= 60 ? "#eab308" : "#ef4444"}`,
+          borderRadius: 12,
+          padding: 20,
+          marginBottom: 24,
+          textAlign: "center"
+        }}>
+          <div style={{ fontSize: 42, fontWeight: 800 }}>{pct}%</div>
+          <div style={{ fontSize: 14, color: "var(--text-dim, #64748b)" }}>
+            {score.correct} correct out of {score.total} questions
+          </div>
+          {(() => {
+            const missed = {};
+            activeQuiz.forEach(q => {
+              if (!arraysEqual((answers[q.id] || []).sort(), q.correct.sort())) {
+                missed[q.topic] = (missed[q.topic] || 0) + 1;
+              }
+            });
+            const entries = Object.entries(missed).sort((a, b) => b[1] - a[1]);
+            if (entries.length === 0) return <p style={{ margin: "10px 0 0", fontSize: 13, color: "#166534", fontWeight: 600 }}>Perfect score! Excellent work!</p>;
+            return (
+              <div style={{ marginTop: 12, textAlign: "left" }}>
+                <p style={{ fontSize: 13, fontWeight: 700, margin: "0 0 6px" }}>Review these topics:</p>
+                {entries.map(([t, c]) => (
+                  <span key={t} style={{
+                    display: "inline-block", background: "#fee2e2", color: "#991b1b",
+                    borderRadius: 20, padding: "3px 12px", fontSize: 12, fontWeight: 600, margin: "2px 4px 2px 0"
+                  }}>{t} ({c} missed)</span>
+                ))}
+              </div>
+            );
+          })()}
+        </div>
+      )}
+
+      {/* Questions */}
+      {activeQuiz.map((q, i) => (
+        <QuestionCard
+          key={q.id}
+          question={q}
+          index={i}
+          selected={answers[q.id] || []}
+          onSelect={handleSelect}
+          submitted={submitted}
+        />
+      ))}
+
+      {/* Bottom Submit */}
+      {!submitted && (
+        <button onClick={() => setSubmitted(true)} style={{
+          width: "100%", padding: "14px 0", background: "#2563eb", color: "#fff",
+          border: "none", borderRadius: 12, fontSize: 16, fontWeight: 700, cursor: "pointer",
+          marginTop: 8
+        }}>
+          Submit All Answers
+        </button>
+      )}
+      {submitted && (
+        <button onClick={() => { setActiveQuiz(null); setAnswers({}); setSubmitted(false); }} style={{
+          width: "100%", padding: "14px 0", background: "#2563eb", color: "#fff",
+          border: "none", borderRadius: 12, fontSize: 16, fontWeight: 700, cursor: "pointer",
+          marginTop: 8
+        }}>
+          Start New Exam
+        </button>
+      )}
+    </div>
+  );
+}
+
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(React.createElement(NCLEXTestBank));
+  </script>
+</body>
+</html>
